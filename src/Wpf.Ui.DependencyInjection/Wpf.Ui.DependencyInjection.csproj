@@ -25,4 +25,8 @@
     <ProjectReference Include="..\Wpf.Ui.Abstractions\Wpf.Ui.Abstractions.csproj" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(RepositoryDirectory)\src\Wpf.Ui.DependencyInjection\README.md" Pack="true" PackagePath="\README.md" Visible="False" />
+  </ItemGroup>
+
 </Project>

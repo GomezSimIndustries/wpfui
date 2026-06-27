@@ -598,6 +598,19 @@ public partial class NumberBox : TextBox
         }
     }
 
+    private static void OnMaxDecimalPlacesChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is not NumberBox numberBox)
+        {
+            return;
+        }
+    
+        if (numberBox.Value is double currentValue)
+        {
+            numberBox.SetCurrentValue(ValueProperty, Math.Round(currentValue, numberBox.MaxDecimalPlaces));
+        }
+    }
+
     private static partial class Debug
     {
         public static partial void InfoWriteLine(string debugLine);

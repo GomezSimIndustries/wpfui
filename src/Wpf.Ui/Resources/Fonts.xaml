@@ -11,6 +11,8 @@
 
     <FontFamily x:Key="ContentControlThemeFontFamily">Segoe Ui</FontFamily>
 
+    <FontFamily x:Key="WindowThemeFontFamily">Segoe UI</FontFamily>
+
     <FontFamily x:Key="SegoeFluentIcons">Segoe Fluent Icons</FontFamily>
 
     <!--  https://github.com/microsoft/fluentui-system-icons  -->

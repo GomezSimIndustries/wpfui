@@ -6,6 +6,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Wpf.Ui.Tray.Controls;
 
 namespace Wpf.Ui.Tray;
 
@@ -14,7 +15,9 @@ namespace Wpf.Ui.Tray;
 /// </summary>
 public class NotifyIconService : INotifyIconService
 {
-    private readonly Internal.InternalNotifyIconManager internalNotifyIconManager;
+    private Internal.InternalNotifyIconManager internalNotifyIconManager;
+
+    private NotifyIcon? _notifyIcon;
 
     private bool _disposed;
 
@@ -98,6 +101,20 @@ public class NotifyIconService : INotifyIconService
         GC.SuppressFinalize(this);
     }
 
+    /// <inheritdoc />
+    public void SetNotifyIcon(NotifyIcon notifyIcon)
+    {
+        _notifyIcon = notifyIcon;
+        internalNotifyIconManager?.Dispose();
+        internalNotifyIconManager = notifyIcon.GetInternalManager();
+    }
+
+    /// <inheritdoc />
+    public NotifyIcon? GetNotifyIcon()
+    {
+        return _notifyIcon;
+    }
+
     /// <summary>
     /// This virtual method is called when the user clicks the left mouse button on the tray icon.
     /// </summary>
@@ -127,6 +144,21 @@ public class NotifyIconService : INotifyIconService
     /// This virtual method is called when the user double-clicks the middle mouse button on the tray icon.
     /// </summary>
     protected virtual void OnMiddleDoubleClick() { }
+
+    /// <summary>
+    /// This virtual method is called when the user clicks the balloon tip notification.
+    /// </summary>
+    protected virtual void OnBalloonTipClick() { }
+
+    /// <summary>
+    /// This virtual method is called when the balloon tip notification is shown.
+    /// </summary>
+    protected virtual void OnBalloonTipShown() { }
+
+    /// <summary>
+    /// This virtual method is called when the balloon tip notification is closed or dismissed.
+    /// </summary>
+    protected virtual void OnBalloonTipClose() { }
 
     /// <summary>
     /// Releases the tray icon, the parent window subscription and the mouse handlers.
@@ -173,6 +205,9 @@ public class NotifyIconService : INotifyIconService
         internalNotifyIconManager.RightDoubleClick += OnRightDoubleClick;
         internalNotifyIconManager.MiddleClick += OnMiddleClick;
         internalNotifyIconManager.MiddleDoubleClick += OnMiddleDoubleClick;
+        internalNotifyIconManager.BalloonTipClicked += OnBalloonTipClick;
+        internalNotifyIconManager.BalloonTipShown += OnBalloonTipShown;
+        internalNotifyIconManager.BalloonTipClosed += OnBalloonTipClose;
     }
 
     private void UnregisterHandlers()
@@ -183,5 +218,8 @@ public class NotifyIconService : INotifyIconService
         internalNotifyIconManager.RightDoubleClick -= OnRightDoubleClick;
         internalNotifyIconManager.MiddleClick -= OnMiddleClick;
         internalNotifyIconManager.MiddleDoubleClick -= OnMiddleDoubleClick;
+        internalNotifyIconManager.BalloonTipClicked -= OnBalloonTipClick;
+        internalNotifyIconManager.BalloonTipShown -= OnBalloonTipShown;
+        internalNotifyIconManager.BalloonTipClosed -= OnBalloonTipClose;
     }
 }

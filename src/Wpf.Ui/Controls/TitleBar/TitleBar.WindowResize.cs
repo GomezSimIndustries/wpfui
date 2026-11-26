@@ -43,12 +43,16 @@ public partial class TitleBar
     {
         /// <summary>No border edge is hit.</summary>
         None = 0,
+
         /// <summary>The left border edge is hit.</summary>
         Left = 1 << 0,
+
         /// <summary>The right border edge is hit.</summary>
         Right = 1 << 1,
+
         /// <summary>The top border edge is hit.</summary>
         Top = 1 << 2,
+
         /// <summary>The bottom border edge is hit.</summary>
         Bottom = 1 << 3,
     }
@@ -86,13 +90,24 @@ public partial class TitleBar
         BorderHitEdges hit = BorderHitEdges.None;
 
         if (x < windowRect.left + _borderX)
+        {
             hit |= BorderHitEdges.Left;
+        }
+
         if (x >= windowRect.right - _borderX)
+        {
             hit |= BorderHitEdges.Right;
+        }
+
         if (y < windowRect.top + _borderY)
+        {
             hit |= BorderHitEdges.Top;
+        }
+
         if (y >= windowRect.bottom - _borderY)
+        {
             hit |= BorderHitEdges.Bottom;
+        }
 
         if (hit == (BorderHitEdges.Top | BorderHitEdges.Right))
         {

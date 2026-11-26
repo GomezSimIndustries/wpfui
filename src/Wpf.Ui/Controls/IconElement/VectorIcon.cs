@@ -29,7 +29,7 @@ public class VectorIcon : IconElement
     }
 
     /// <summary>
-    /// The vector path geometry being rendered.
+    /// Gets or sets the vector path geometry being rendered.
     /// </summary>
     [TypeConverter(typeof(GeometryConverter))]
     public Geometry Data
@@ -52,7 +52,7 @@ public class VectorIcon : IconElement
         );
 
     /// <summary>
-    /// Determines how the icon scales inside the available bounds.
+    /// Gets or sets how the icon scales inside the available bounds.
     /// </summary>
     public Stretch Stretch
     {

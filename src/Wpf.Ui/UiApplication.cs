@@ -111,6 +111,7 @@ public class UiApplication
 
             return _application?.Resources ?? _resources;
         }
+
         set
         {
             _application?.Resources = value;

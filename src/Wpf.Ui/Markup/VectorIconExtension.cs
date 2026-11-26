@@ -29,7 +29,7 @@ public class VectorIconExtension : MarkupExtension
     }
 
     /// <summary>
-    /// The geometry used to draw the icon.
+    /// Gets or sets the geometry used to draw the icon.
     /// </summary>
     [ConstructorArgument("data")]
     public Geometry? Data { get; set; }

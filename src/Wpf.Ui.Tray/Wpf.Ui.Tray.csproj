@@ -33,7 +33,7 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup Condition="'$(GeneratePackageOnBuild)' == 'true'">
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
     <None Include="$(RepositoryDirectory)\src\Wpf.Ui.Tray\README.md" Pack="true" PackagePath="\README.md" Visible="False" />
   </ItemGroup>
 

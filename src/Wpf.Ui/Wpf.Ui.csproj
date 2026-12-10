@@ -49,7 +49,7 @@
     <ProjectReference Include="..\Wpf.Ui.Abstractions\Wpf.Ui.Abstractions.csproj" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(GeneratePackageOnBuild)' == 'true'">
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
     <None Include="$(RepositoryDirectory)\src\Wpf.Ui\README.md" Pack="true" PackagePath="\README.md" Visible="False" />
   </ItemGroup>
 

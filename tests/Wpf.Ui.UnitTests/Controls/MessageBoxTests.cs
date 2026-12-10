@@ -324,6 +324,7 @@ public sealed class MessageBoxTests
                 Left = 80,
                 Top = 60,
                 ShowInTaskbar = false,
+                Style = new Style(typeof(Window)),
             };
             owner.Show();
             try
@@ -383,6 +384,7 @@ public sealed class MessageBoxTests
                 Top = 60,
                 WindowStyle = WindowStyle.None,
                 ShowInTaskbar = false,
+                Style = new Style(typeof(Window)),
             };
             owner.Show();
             owner.WindowState = windowState;
@@ -499,6 +501,7 @@ public sealed class MessageBoxTests
                 Width = 300,
                 Height = 200,
                 ShowInTaskbar = false,
+                Style = new Style(typeof(Window)),
             };
             TestMessageBox messageBox = CreateMessageBox();
             owner.Show();
@@ -867,35 +870,11 @@ public sealed class MessageBoxTests
 
     private static Task RunOnDispatcher(Func<Task> test)
     {
-        TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        Thread thread = new(() =>
-        {
-            Dispatcher dispatcher = Dispatcher.CurrentDispatcher;
-            SynchronizationContext.SetSynchronizationContext(
-                new DispatcherSynchronizationContext(dispatcher)
-            );
-            _ = dispatcher.InvokeAsync(async () =>
-            {
-                try
-                {
-                    await test();
-                    completion.SetResult();
-                }
-                catch (Exception exception)
-                {
-                    completion.SetException(exception);
-                }
-                finally
-                {
-                    dispatcher.BeginInvokeShutdown(DispatcherPriority.Send);
-                }
-            });
-            Dispatcher.Run();
-        });
-        thread.SetApartmentState(ApartmentState.STA);
-        thread.IsBackground = true;
-        thread.Start();
-        return completion.Task.WaitAsync(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken);
+        Dispatcher dispatcher = Wpf.Ui.UnitTests.TestHelpers.WpfTestHost.Invoke(() => Dispatcher.CurrentDispatcher);
+        return dispatcher
+            .InvokeAsync(test)
+            .Task.Unwrap()
+            .WaitAsync(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken);
     }
 
     private static Point GetWindowCenter(Window window)

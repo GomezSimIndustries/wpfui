@@ -55,7 +55,7 @@ public class MessageBoxTemplatePropertyTests
 
         WpfTestHost.Invoke(() =>
         {
-            var closeButton = (Wpf.Ui.Controls.Button)messageBox.Template.FindName("CloseButton", messageBox)!;
+            var closeButton = (Wpf.Ui.Controls.Button)messageBox.Template.FindName("PART_MessageBoxCloseButton", messageBox)!;
 
             Assert.True(closeButton.IsEnabled);
             Assert.Equal(Visibility.Visible, closeButton.Visibility);
@@ -73,7 +73,7 @@ public class MessageBoxTemplatePropertyTests
 
         WpfTestHost.Invoke(() =>
         {
-            var closeButton = (Wpf.Ui.Controls.Button)messageBox.Template.FindName("CloseButton", messageBox)!;
+            var closeButton = (Wpf.Ui.Controls.Button)messageBox.Template.FindName("PART_MessageBoxCloseButton", messageBox)!;
 
             Assert.False(closeButton.IsEnabled);
             Assert.Equal(Visibility.Collapsed, closeButton.Visibility);

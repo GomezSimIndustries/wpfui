@@ -33,6 +33,12 @@ internal sealed class FakeNotifyIcon : INotifyIcon
 
     public bool MenuOnRightClick { get; set; }
 
+    public string BalloonTipTitle { get; set; } = string.Empty;
+
+    public string BalloonTipText { get; set; } = string.Empty;
+
+    public Wpf.Ui.Tray.Controls.ToolTipIcon BalloonTipIcon { get; set; }
+
     public IntPtr WndProc(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
         return IntPtr.Zero;

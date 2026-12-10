@@ -521,29 +521,7 @@ public class TabViewTests
 
     private static void RunSta(Action action)
     {
-        Exception? error = null;
-        var thread = new Thread(() =>
-        {
-            try
-            {
-                action();
-            }
-            catch (Exception e)
-            {
-                error = e;
-            }
-            finally
-            {
-                System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown();
-            }
-        });
-        thread.SetApartmentState(ApartmentState.STA);
-        thread.Start();
-        thread.Join();
-        if (error != null)
-        {
-            ExceptionDispatchInfo.Capture(error).Throw();
-        }
+        Wpf.Ui.UnitTests.TestHelpers.WpfTestHost.Invoke(action);
     }
 
     private sealed record Document(string Header);
